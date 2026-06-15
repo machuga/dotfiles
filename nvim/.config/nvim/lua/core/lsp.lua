@@ -26,6 +26,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp", { clear = true }),
   callback = function(args)
     -- 2
+    if vim.bo[args.buf].buftype == "prompt" then
+      vim.lsp.completion.enable(false, nil, args.buf)
+    else
+      vim.bo[args.buf].omnifunc = 'v:lua.vim.lsp.omnifunc'
+    end
     vim.api.nvim_create_autocmd("BufWritePre", {
       -- 3
       buffer = args.buf,
@@ -42,7 +47,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     })
   end
 })
-
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("UserLspConfig", {}),

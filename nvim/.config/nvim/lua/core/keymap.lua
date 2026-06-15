@@ -40,7 +40,29 @@ vim.keymap.set("n", "<leader>o", ':set nopaste<cr>', { desc = "Remove search hig
 vim.keymap.set("i", "kj", '<esc>', { desc = "Quick exit" })
 
 -- In init.lua or a relevant configuration file
-vim.keymap.set('i', '<Tab>', 'pumvisible() ? "<C-n>" : "<C-x><C-o>"', { expr = true, silent = true })
+--vim.keymap.set('i', '<Tab>', 'pumvisible() ? "<C-n>" : "<C-x><C-o>"', { expr = true, silent = true })
+vim.keymap.set('i', '<Tab>', function()
+  if vim.bo.buftype == 'prompt' or vim.bo.filetype == 'fzf' or vim.bo.filetype == "TelescopePrompt" then
+    return vim.api.nvim_replace_termcodes('<Tab>', true, true, true)
+  end
+
+  -- 1. Check if the completion popup menu (pum) is already visible
+  if vim.fn.pumvisible() == 1 then
+    return vim.api.nvim_replace_termcodes('<C-n>', true, true, true)
+  end
+
+  -- 2. If not visible, check cursor position to trigger completion at end of line
+  local col = vim.fn.col('.')
+  local last_col = vim.fn.col('$')
+
+  if col >= last_col then
+    return vim.api.nvim_replace_termcodes('<C-x><C-o>', true, true, true)
+  else
+    -- Standard tab behavior
+    return vim.api.nvim_replace_termcodes('<Tab>', true, true, true)
+  end
+end, { expr = true, desc = "Cycle menu if open, else trigger completion at EOL" })
+
 vim.keymap.set('i', '<S-Tab>', 'pumvisible() ? "<C-p>" : "<S-Tab>"', { expr = true, silent = true })
 
 vim.api.nvim_exec([[

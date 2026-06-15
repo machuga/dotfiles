@@ -9,8 +9,13 @@ vim.opt.wrap = false
 vim.opt.number = true
 vim.opt.ruler = true
 vim.opt.hidden = true
+vim.o.autocomplete = true
+-- vim.o.complete = 'F,'
 vim.bo.omnifunc = 'v:lua.vim.lsp.omnifunc'
 vim.cmd [[set completeopt+=menuone,noselect,popup]]
+
+vim.o.pumborder = "rounded"
+vim.o.pumheight = 10
 
 -- Keep more context when scrolling off the end of a buffer
 vim.opt.scrolloff = 3
@@ -73,6 +78,11 @@ vim.opt.backupskip = "/tmp/*,/private/tmp/*"
 
 -- Code folding
 vim.opt.foldenable = true
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevel = 99
+--vim.opt.foldcolumn = "2"
+
 
 vim.opt.termguicolors = true
 vim.o.shell = "/bin/zsh"
@@ -112,3 +122,16 @@ vim.api.nvim_create_autocmd('ColorScheme', {
 --vim.cmd([[let tinted_colorspace=256]])
 
 vim.cmd.colorscheme('base16-tomorrow-night')
+require('vim._core.ui2').enable()
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "fzf",
+  command = "setlocal completeopt-=menu completefunc= omnifunc=", -- Or other completion-disabling commands
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "TelescopePrompt", "fzf" },
+  callback = function(args)
+    vim.bo[args.buf].autocomplete = false
+  end,
+})
