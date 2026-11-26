@@ -1,5 +1,5 @@
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-fpath=($(brew --prefix)/share/zsh-completions $fpath)
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+fpath=(/usr/share/zsh/zsh-completions $fpath)
 
 zmodload -i zsh/complist
 #zmodload zsh/complist
