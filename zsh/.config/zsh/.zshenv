@@ -3,7 +3,7 @@ export DOCKER_HOST=unix:///run/user/$(id -u)/podman/podman.sock # lazydocker stu
 export N_PREFIX=$HOME/.n
 
 PATH=""
-PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin:.:/bin:$HOME/bin:$HOME/.emacs.d/bin:$HOME/.config/emacs/bin
+PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin:.:/bin:$HOME/.local/bin:$HOME/bin:$HOME/.emacs.d/bin:$HOME/.config/emacs/bin
 PATH=$N_PREFIX/bin:$PATH
 PATH=$HOME/.rbenv/shims:$PATH # rbenv
 PATH=$HOME/.cargo/bin:$PATH # cargo
